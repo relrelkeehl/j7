@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<head>
+    <title>задание 3</title>
+</head>
+<body>
+    <script>
+      let firstname = prompt('введите имя кандидата');
+      let lastname = prompt('введите фамилию');
+      let birth = Number(prompt('введите год рожденяи'));
+      let sp = prompt('введите специальность');
+      let staj = Number(prompt('введите стаж работы в годах'));
+      let language = prompt('введите языки программирование через пробел');
+      let languageArray = language.split(' ');
+
+      let candidat = {
+        name: firstname,
+        surname: lastname,
+        year: birth,
+        spec: sp,
+        staj: staj,
+        languages: languageArray
+      }
+
+      let curYear = new Date().getFullYear();
+      let age = curYear - candidat.year;
+
+      if (
+        age > 18 &&
+        candidat.staj > 2 &&
+        candidat.spec.toLowerCase() === "разработчик" &&
+        candidat.languages.includes("JavaScript")
+      )
+      {
+        candidat.status = "соответствует";
+      }
+
+      console.log(candidat);
+      alert("данные сохранены")
+    </script>
+</body>
+</html>
